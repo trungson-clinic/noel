@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giáng Sinh Diệu Kỳ – Rinh quà như ý | Trung Sơn Clinic</title>
+<meta name="description" content="Giáng Sinh Diệu Kỳ – Rinh quà như ý, 17 – 31/12/2026: món quà sức khỏe dành cho khách hàng đến khám tại Trung Sơn Clinic và Center Lab Việt Nam.">
+<meta name="theme-color" content="#0B43AE">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(assets/bricolage-grotesque-vietnamese-wght-normal.woff2) format("woff2");
+  unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;
+  src:url(assets/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Ganh";font-style:italic;font-weight:400;font-display:swap;
+  src:url(assets/ganh-italic.otf) format("opentype")}
+
+:root{
+  --teal:#059BB3; --navy:#184272; --night:#062466; --night2:#0A3A9A;
+  --pale:#EAF7FA; --gold:#F2C76B; --gold2:#D9A441; --berry:#C2313B;
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:#fff;background:var(--night);
+  background-image:
+    radial-gradient(900px 640px at 50% 620px, rgba(74,134,236,.42), transparent 70%),
+    radial-gradient(700px 500px at 100% 0, rgba(242,199,107,.10), transparent 70%),
+    linear-gradient(180deg,#0E47B4 0,var(--night2) 40%,var(--night) 100%);
+  background-repeat:no-repeat;min-height:100vh;overflow-x:hidden}
+#snow,#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:0}#confetti{z-index:60}
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 18px}
+button{font-family:inherit}
+
+/* ---------- Thanh logo ---------- */
+.brandbar{display:flex;justify-content:center;padding:18px 0 2px}
+.brandbar .pill{display:flex;align-items:center;gap:clamp(16px,4vw,34px)}
+.brandbar img{display:block;width:auto;filter:drop-shadow(0 6px 14px rgba(3,16,52,.35))}
+.logo-tsc{height:clamp(36px,9.5vw,52px)}
+.logo-clv{height:clamp(52px,13.5vw,74px)}
+.brandbar i{width:1px;height:40px;background:rgba(255,255,255,.35)}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:18px 0 0}
+.banner{display:block;width:100%;height:auto;border-radius:clamp(14px,2.4vw,26px);box-shadow:0 18px 44px rgba(3,16,52,.45);border:1px solid rgba(255,255,255,.16)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tagline{margin-top:18px!important}
+.tagline{font-family:"Ganh",var(--font);font-style:italic;font-size:clamp(19px,3.4vw,26px);color:#D8F1F6;margin:0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;font-weight:500;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.chips b{color:var(--gold);font-weight:700}
+
+/* ---------- Khu vòng quay ---------- */
+.stage{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;padding:22px 0 8px}
+@media (max-width:899px){.stage .card{order:-1;padding:18px}.chips li:last-child{display:none}}
+@media (min-width:900px){.stage{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;padding-top:30px}}
+.wheelbox{position:relative;width:min(100%,520px);margin:0 auto;aspect-ratio:1}
+.wheelbox::before{content:"";position:absolute;inset:-7%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(242,199,107,.26),rgba(5,155,179,.16) 62%,transparent 72%);filter:blur(10px)}
+#wheel,#rotor{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wheel{filter:drop-shadow(0 18px 28px rgba(0,0,0,.38))}
+#rotor{transform-origin:50% 50%;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.seg-name{font:700 17.5px var(--font)}
+.seg-val{font:500 12.5px var(--font)}
+.bulb{animation:twinkle 1.6s ease-in-out infinite}
+.bulb:nth-child(even){animation-delay:.8s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.28}}
+.pointer{position:absolute;left:50%;top:-2.6%;width:8.6%;transform:translateX(-50%);transform-origin:50% 26%;z-index:3;will-change:transform;
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
+.hubbtn{position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;cursor:pointer;z-index:2;
+  background:radial-gradient(circle at 35% 28%,#fff,#F4FBFD 45%,#CFE9EF);color:var(--navy);font-weight:800;font-size:clamp(15px,3.6vw,21px);letter-spacing:.04em;
+  box-shadow:0 0 0 5px var(--gold),0 0 0 7px #B98427,0 8px 18px rgba(0,0,0,.4);transition:transform .15s}
+.hubbtn:hover{transform:translate(-50%,-50%) scale(1.04)}
+.hubbtn:active{transform:translate(-50%,-50%) scale(.97)}
+.hubbtn:disabled{cursor:default;transform:translate(-50%,-50%)}
+
+/* ---------- Thẻ nhập mã ---------- */
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:24px;
+  backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.card h2{margin:0 0 6px;font-size:24px;font-weight:700}
+.card p{margin:0 0 16px;color:#CFE3EE;font-size:15.5px;line-height:1.5}
+.field{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#BFD6E4;margin-bottom:8px}
+.card label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C9DBF5;margin:12px 0 6px}
+.card input{width:100%;height:48px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:#fff;color:var(--navy);
+  font:500 17px/1 var(--font);outline:none;padding:0 14px}
+.card input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,199,107,.3)}
+.fac{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.fac b{font-size:20px;font-weight:800}
+.fac small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9DBF5}
+.link{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.turn{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:12px 16px}
+.turn b{font-size:58px;line-height:1;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+.turn small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#C9DBF5}
+.turn span{font-size:16px;font-weight:600}
+/* ---------- Chọn cơ sở ---------- */
+.pick{max-width:860px;margin:26px auto 8px;text-align:center}
+.pick h2{font-size:clamp(22px,4vw,30px);margin:0 0 4px;font-weight:800}
+.pick>p{margin:0 0 18px;color:#D4E3F8;font-size:16px}
+.facs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.facbtn{cursor:pointer;text-align:left;border-radius:22px;padding:20px;color:#fff;background:rgba(255,255,255,.09);
+  border:1.5px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);transition:transform .15s,border-color .15s,background .15s}
+.facbtn:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(255,255,255,.14)}
+.facbtn.on{border-color:var(--gold);background:rgba(242,199,107,.16);box-shadow:0 0 0 4px rgba(242,199,107,.22)}
+.facbtn b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.facbtn span{display:block;margin-top:6px;font-size:14px;color:#D4E3F8;line-height:1.4}
+.pinrow{display:none;max-width:420px;margin:18px auto 0;gap:10px}
+.pinrow.show{display:flex}
+.pinrow input{flex:1;min-width:0;height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:#fff;color:var(--navy);font:600 18px var(--font);padding:0 16px;outline:none}
+.pinrow input:focus{border-color:var(--gold)}
+.pinrow .cta{width:auto;margin:0;height:54px;padding:0 22px;font-size:17px}
+.pick .msg{text-align:center}
+#stage{display:none}
+.cta{position:relative;overflow:hidden;width:100%;height:60px;margin-top:14px;border:0;border-radius:14px;cursor:pointer;
+  background:linear-gradient(180deg,#FFE7A6,var(--gold) 50%,var(--gold2));color:#3A2A05;font-size:19px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 10px 24px rgba(217,164,65,.38),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .15s,filter .15s}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.cta:disabled{cursor:default;filter:saturate(.5) brightness(.85);transform:none}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.msg{min-height:22px;margin:12px 0 0;font-size:15px;line-height:1.45;color:#FFD9A8}
+.msg.ok{color:#BFF0D0}
+.mini{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13.5px;color:#BFD6E4}
+.sound{background:none;border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.demo{display:none;margin:14px auto 0;width:fit-content;padding:6px 14px;border-radius:99px;background:var(--berry);font-size:13px;font-weight:600}
+
+/* ---------- Quà & thể lệ ---------- */
+section.light{background:#fff;color:var(--navy);border-radius:28px;margin:34px 0 0;padding:clamp(22px,4vw,40px)}
+section.light h2{font-size:clamp(24px,4vw,32px);margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.sub{font-family:"Ganh",var(--font);font-style:italic;font-size:19px;color:var(--teal);margin:0 0 20px}
+.prizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.prizes li{display:flex;gap:14px;align-items:center;background:var(--pale);border-radius:16px;padding:14px 16px}
+.qty{flex:none;width:54px;height:54px;border-radius:14px;background:var(--navy);color:#fff;display:grid;place-content:center;text-align:center;line-height:1}
+.qty b{font-size:22px;font-weight:800}.qty small{font-size:10.5px;letter-spacing:.06em;margin-top:3px;opacity:.85}
+.prizes li.top .qty{background:linear-gradient(160deg,var(--gold),var(--gold2));color:#3A2A05}
+.prizes strong{display:block;font-size:16.5px;font-weight:700;line-height:1.25}
+.prizes span{font-size:14px;color:#3D5E86}
+.rules{margin:0;padding-left:20px;font-size:15.5px;line-height:1.65}
+.rules li{margin-bottom:4px}
+.cols{display:grid;gap:28px}
+@media (min-width:900px){.cols{grid-template-columns:1.2fr .8fr}}
+
+footer.wrap{padding-top:30px;padding-bottom:40px;font-size:14.5px;color:#C5D8E6}
+.sites{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:0 0 18px;padding:0;list-style:none}
+.sites li{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;line-height:1.5}
+.sites b{display:block;color:#fff;font-size:15.5px}
+.sites a{color:var(--gold);text-decoration:none;font-weight:600}
+.fine{font-size:13px;opacity:.75;text-align:center;margin:0}
+
+/* ---------- Phiếu trúng ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:18px;background:rgba(4,20,62,.76);backdrop-filter:blur(6px)}
+.modal.show{display:grid}
+.ticket{width:min(420px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;color:var(--navy);border-radius:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .55s cubic-bezier(.2,1.3,.3,1)}
+@keyframes pop{from{transform:scale(.8) translateY(30px);opacity:0}}
+.t-head{position:relative;border-radius:26px 26px 0 0;padding:22px 22px 26px;text-align:center;color:#fff;
+  background:radial-gradient(300px 160px at 50% 0,rgba(255,255,255,.22),transparent),linear-gradient(160deg,var(--teal),var(--navy) 80%)}
+.t-head small{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFE7A6}
+.t-head h3{margin:6px 0 0;font-size:30px;font-weight:800;line-height:1.1}
+.t-head em{display:block;font-family:"Ganh",var(--font);font-size:19px;margin-top:4px;color:#E2F6FA}
+.t-body{padding:20px 22px 6px;text-align:center;overflow:hidden}
+.t-prize{font-size:25px;font-weight:800;line-height:1.2;margin:0}
+.t-val{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:99px;background:var(--pale);color:#04758A;font-weight:700;font-size:15.5px}
+.t-note{margin:10px 0 0;font-size:14.5px;color:#3D5E86}
+.cut{position:relative;margin:18px -22px 0;border-top:2px dashed #C9D9E2}
+.cut::before,.cut::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:#06215C}
+.cut::before{left:-13px}.cut::after{right:-13px}
+.t-foot{padding:16px 22px 22px;font-size:14.5px;line-height:1.5}
+.t-foot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px}
+.t-foot dt{color:#5B7797}.t-foot dd{margin:0;font-weight:600;text-align:right}
+.t-code{font-size:18px;letter-spacing:.06em;font-weight:800}
+.t-no{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 0}
+.t-no small{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5B7797;text-align:right;line-height:1.3}
+.t-no b{font-size:64px;line-height:1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;padding:6px 18px;border-radius:16px;border:3px solid var(--gold);background:#FFF9EA}
+.t-how{background:var(--pale);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.t-close{width:100%;height:50px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){.bulb,.cta::after{animation:none}.ticket{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="wrap">
+  <div class="brandbar"><div class="pill">
+    <img class="logo-tsc" src="assets/logo-trungson.png" alt="Trung Sơn Clinic" width="1000" height="203">
+    <i></i>
+    <img class="logo-clv" src="assets/logo-centerlab.png" alt="Center Lab Vietnam" width="720" height="310">
+  </div></div>
+  <div class="hero">
+    <h1 class="sr">Giáng Sinh Diệu Kỳ – Rinh quà như ý</h1>
+    <img class="banner" src="assets/banner-giang-sinh.jpg" width="1800" height="751" alt="Giáng Sinh Diệu Kỳ – Rinh quà như ý cùng Trung Sơn Clinic">
+    <p class="tagline">Vòng quay quà tặng sức khỏe mùa Giáng sinh</p>
+    <ul class="chips">
+      <li><b>17 – 31/12/2026</b></li>
+      <li>Mỗi khách đến khám <b>01 lượt quay</b></li>
+      <li>Lượt quay nào cũng có quà</li>
+    </ul>
+    <div class="demo" id="demo">Bản xem thử – kết quả quay không có giá trị</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="pick" id="pick">
+    <h2>Chọn cơ sở đang cho khách quay</h2>
+    <p>Dành cho lễ tân. Máy sẽ ghi nhớ cơ sở cho những lần mở sau.</p>
+    <div class="facs" id="facs"></div>
+    <div class="pinrow" id="pinrow">
+      <input id="pin" type="password" autocomplete="off" placeholder="PIN của cơ sở" aria-label="PIN của cơ sở">
+      <button class="cta" id="enter" type="button">Vào quầy</button>
+    </div>
+    <p class="msg" id="pmsg" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="wheelbox">
+      <svg id="wheel" viewBox="0 0 600 600" aria-hidden="true">
+        <defs>
+          <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFE9B0"/><stop offset=".45" stop-color="#E3B352"/><stop offset="1" stop-color="#A9781F"/>
+          </linearGradient>
+        </defs>
+        <circle cx="300" cy="300" r="296" fill="url(#gRim)"/>
+        <circle cx="300" cy="300" r="281" fill="#0F3158"/>
+        <g id="bulbs"></g>
+      </svg>
+      <svg id="rotor" viewBox="0 0 600 600" role="img" aria-label="Vòng quay 7 phần quà">
+        <defs>
+          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE9B0"/><stop offset="1" stop-color="#E9B851"/>
+          </linearGradient>
+          <radialGradient id="gShade" cx=".5" cy=".5" r=".5">
+            <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <svg class="pointer" id="pointer" viewBox="0 0 60 84" aria-hidden="true">
+        <path d="M30 82 L8 34 A24 24 0 1 1 52 34 Z" fill="#C2313B" stroke="#FFE9B0" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="30" cy="26" r="9" fill="#FFE9B0"/>
+      </svg>
+      <button class="hubbtn" id="hub" type="button" aria-label="Quay">QUAY</button>
+    </div>
+
+    <div class="card">
+      <div class="fac"><div><small>Quầy lễ tân</small><b id="facName"></b></div>
+        <button class="link" id="change" type="button">Đổi cơ sở</button></div>
+      <div class="turn"><b id="turnNo">01</b><div><small>Lượt quay số</small><span id="leftTxt"></span></div></div>
+      <label for="cname">Tên khách hàng (không bắt buộc)</label>
+      <input id="cname" maxlength="80" autocomplete="off">
+      <label for="cphone">Số điện thoại (không bắt buộc)</label>
+      <input id="cphone" maxlength="15" inputmode="tel" autocomplete="off">
+      <button class="cta" id="go" type="button">Quay nhận quà</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="mini"><a class="link" href="admin.html">Xem kết quả đã quay</a>
+        <button class="sound" id="snd" type="button" aria-pressed="true">Âm thanh: bật</button></div>
+    </div>
+  </div>
+
+  <section class="light">
+    <div class="cols">
+      <div>
+        <h2>Quà tặng tại mỗi cơ sở</h2>
+        <p class="sub">49 phiếu quà sức khỏe cho mỗi cơ sở</p>
+        <ul class="prizes" id="prizes"></ul>
+      </div>
+      <div>
+        <h2>Thể lệ</h2>
+        <p class="sub">Vui lòng đọc trước khi quay</p>
+        <ol class="rules">
+          <li>Chương trình diễn ra từ <b>17/12/2026</b> đến hết <b>31/12/2026</b>, hoặc đến khi hết phiếu quà tại cơ sở.</li>
+          <li>Mỗi khách hàng đến khám được <b>01 lượt quay</b> tại quầy lễ tân.</li>
+          <li>Kết quả được chọn ngẫu nhiên theo số phiếu quà còn lại của cơ sở.</li>
+          <li>Sau khi quay, lễ tân trao voucher giấy có ghi số phiếu tương ứng.</li>
+          <li>Voucher có giá trị sử dụng đến hết <b>30/06/2027</b> tại cơ sở đã phát voucher.</li>
+          <li>Phiếu tầm soát ung thư: khách hàng lựa chọn gói Nam hoặc gói Nữ.</li>
+          <li>Mỗi voucher dùng 01 lần, không quy đổi thành tiền mặt.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <ul class="sites">
+    <li><b>Center Lab</b>50-52 Trần Bạch Đằng, P. Tân An, TP. Cần Thơ<br>6h30 – 20h00 · <a href="tel:0909858115">0909 858 115</a></li>
+    <li><b>Trung Sơn Clinic 156</b>156 Nguyễn An Ninh, P. Ninh Kiều, TP. Cần Thơ<br>6h30 – 17h00 · <a href="tel:0702882268">0702 882 268</a></li>
+    <li><b>Trung Sơn Clinic 181</b>181 Võ Văn Kiệt, P. Bình Thủy, TP. Cần Thơ<br>6h30 – 18h30</li>
+  </ul>
+  <p class="fine">© 2026 Phòng Khám Đa Khoa Trung Sơn Clinic · trungsonclinic.vn</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="ticket">
+    <div class="t-head"><small>Giáng Sinh Diệu Kỳ · Rinh quà như ý</small><h3 id="tTitle">Chúc mừng bạn!</h3><em>Giáng sinh an lành, thật nhiều sức khỏe</em></div>
+    <div class="t-body">
+      <p class="t-prize" id="tPrize"></p>
+      <span class="t-val" id="tVal"></span>
+      <p class="t-note" id="tNote"></p>
+      <div class="t-no"><small>Số phiếu<br>ghi lên voucher</small><b id="tNo"></b></div>
+      <div class="cut"></div>
+    </div>
+    <div class="t-foot">
+      <dl>
+        <dt>Mã voucher</dt><dd class="t-code" id="tCode"></dd>
+        <dt>Cơ sở áp dụng</dt><dd id="tFac"></dd>
+        <dt>Hạn sử dụng</dt><dd id="tExp"></dd>
+      </dl>
+      <p class="t-how">Lễ tân ghi số phiếu này lên voucher giấy tương ứng và trao cho khách. Kết quả đã được lưu vào hệ thống.</p>
+      <button class="t-close" id="tClose" type="button">Lượt tiếp theo</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const CFG = window.NOEL_CONFIG || {};
+const DEMO = !(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Thứ tự ô trên vòng quay (id trùng noel_prizes trong Supabase)
+const PRIZES = [
+  {id:1, seg:["Tầm soát ung thư","1.800.000 – 2.520.000đ"], name:"Gói tầm soát ung thư", value:"Trị giá 1.800.000đ – 2.520.000đ", note:"Khách hàng lựa chọn gói Nam hoặc gói Nữ", qty:1},
+  {id:7, seg:["Khám miễn phí","01 lượt khám"],              name:"Phiếu khám miễn phí", value:"Miễn phí 01 lượt khám", qty:20},
+  {id:2, seg:["Ký sinh trùng","1.420.000đ"],                name:"Gói ký sinh trùng", value:"Trị giá 1.420.000đ", qty:1},
+  {id:6, seg:["Doppler tim","350.000đ"],                    name:"Siêu âm Doppler tim, van tim", value:"Trị giá 350.000đ", qty:15},
+  {id:4, seg:["Nguy cơ đột quỵ","1.050.000đ"],              name:"Tầm soát nguy cơ đột quỵ", value:"Trị giá 1.050.000đ", qty:1},
+  {id:5, seg:["Thổi HP","600.000đ"],                        name:"Thổi HP", value:"Trị giá 600.000đ", qty:10},
+  {id:3, seg:["Thận – tiết niệu","540.000đ"],               name:"Gói thận – tiết niệu", value:"Trị giá 540.000đ", qty:1}
+];
+const N = PRIZES.length, SEG = 360 / N, C = 300, R = 262;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const pt = (deg, r) => { const a = deg * Math.PI / 180; return [C + r * Math.sin(a), C - r * Math.cos(a)]; };
+
+/* ---------- Vẽ vòng quay ---------- */
+const rotor = $("rotor");
+PRIZES.forEach((p, i) => {
+  const [x1, y1] = pt((i - .5) * SEG, R), [x2, y2] = pt((i + .5) * SEG, R);
+  const top = i === 0, dark = !top && i % 2 === 1;
+  rotor.appendChild(el("path", {d:`M${C} ${C} L${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2} Z`,
+    fill: top ? "url(#gGold)" : dark ? "#184272" : "#EAF7FA", stroke:"#D9A441", "stroke-width":1.5}));
+  const ink = dark ? "#FFFFFF" : top ? "#3A2A05" : "#184272";
+  const g = el("g", {transform:`rotate(${i * SEG} ${C} ${C}) translate(${C} ${C}) rotate(-90)`, fill: ink, "text-anchor":"end"});
+  g.appendChild(el("text", {x:230, y:-3, class:"seg-name"}, p.seg[0]));
+  g.appendChild(el("text", {x:230, y:15, class:"seg-val", opacity:.9}, p.seg[1]));
+  rotor.appendChild(g);
+});
+rotor.appendChild(el("circle", {cx:C, cy:C, r:R, fill:"url(#gShade)"}));
+rotor.appendChild(el("circle", {cx:C, cy:C, r:70, fill:"#0F3158", opacity:.16}));
+const bulbs = $("bulbs");
+for (let i = 0; i < 21; i++) { const [x, y] = pt(i * 360 / 21, 288.5);
+  bulbs.appendChild(el("circle", {cx:x, cy:y, r:4.6, fill: i % 3 ? "#FFF6D8" : "#FFFFFF", class:"bulb"})); }
+
+/* ---------- Danh sách quà ---------- */
+[...PRIZES].sort((a, b) => a.id - b.id).forEach(p => {
+  const li = document.createElement("li"); if (p.id === 1) li.className = "top";
+  li.innerHTML = `<div class="qty"><b>${String(p.qty).padStart(2, "0")}</b><small>PHIẾU</small></div><div><strong></strong><span></span></div>`;
+  li.querySelector("strong").textContent = p.name; li.querySelector("span").textContent = p.value;
+  $("prizes").appendChild(li);
+});
+
+/* ---------- Âm thanh (tự tổng hợp, không cần file) ---------- */
+let actx = null, soundOn = true;
+const audio = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
+function tone(freq, dur, type, vol, when = 0) {
+  if (!soundOn) return;
+  try { const a = audio(), t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02); } catch (e) {}
+}
+const tick = () => tone(1500, .05, "triangle", .12);
+const chime = () => [1047, 1319, 1568, 2093, 1568, 2093].forEach((f, i) => { tone(f, 1.1, "sine", .16, i * .13); tone(f * 2.01, .7, "sine", .04, i * .13); });
+$("snd").onclick = e => { soundOn = !soundOn; e.currentTarget.textContent = "Âm thanh: " + (soundOn ? "bật" : "tắt"); e.currentTarget.setAttribute("aria-pressed", soundOn); };
+
+/* ---------- Quay ---------- */
+let rot = 0, busy = false;
+const pointer = $("pointer");
+const setRot = d => { rotor.style.transform = `rotate(${d}deg)`; };
+// Lấy đà nhẹ -> tăng tốc mượt -> giảm tốc dài, dừng dứt khoát
+const ease = t => 1 - Math.pow(1 - Math.pow(t, 1.5), 3.4);
+function spinTo(prizeId) {
+  return new Promise(done => {
+    const i = PRIZES.findIndex(p => p.id === prizeId);
+    const jitter = (Math.random() - .5) * SEG * .6;          // dừng lệch tâm ô một chút cho tự nhiên
+    const want = ((-i * SEG + jitter - rot) % 360 + 360) % 360;
+    const from = rot, total = 360 * 6 + want;
+    if (REDUCED) { rot = from + total; setRot(rot); return setTimeout(done, 300); }
+    const BACK = 420, DUR = 6400, PULL = 14;                // ms lấy đà, ms quay, độ lùi lấy đà
+    const t0 = performance.now();
+    let last = Math.floor((from + SEG / 2) / SEG), kick = 0, prev = t0, lastTick = 0;
+    function frame(now) {
+      const dt = Math.min(50, now - prev); prev = now;
+      const el2 = now - t0;
+      if (el2 < BACK) {                                      // lùi nhẹ lấy đà
+        const k = el2 / BACK; rot = from - PULL * Math.sin(k * Math.PI / 2);
+      } else {
+        const t = Math.min(1, (el2 - BACK) / DUR);
+        rot = (from - PULL) + (total + PULL) * ease(t);
+        if (t >= 1) { rot = from + total; setRot(rot); pointer.style.transform = ""; return done(); }
+      }
+      setRot(rot);
+      const idx = Math.floor((rot + SEG / 2) / SEG);
+      if (idx > last) { last = idx; kick = 1; if (now - lastTick > 55) { lastTick = now; tick(); } }
+      kick *= Math.pow(.0025, dt / 1000 * 6);                // kim nảy rồi hồi về
+      pointer.style.transform = `translateX(-50%) rotate(${(-16 * kick).toFixed(2)}deg)`;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* ---------- Cơ sở & máy chủ ---------- */
+const FACS = [
+  {id:"CL",    name:"Center Lab",           addr:"50-52 Trần Bạch Đằng, P. Tân An"},
+  {id:"TS156", name:"Trung Sơn Clinic 156", addr:"156 Nguyễn An Ninh, P. Ninh Kiều"},
+  {id:"TS181", name:"Trung Sơn Clinic 181", addr:"181 Võ Văn Kiệt, P. Bình Thủy"}
+];
+const KEY = "noel_desk";
+const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+  set(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} } };
+let desk = null;            // {fac, pin}
+let pending = null;         // mã lượt đang gửi: gửi lại cùng mã thì máy chủ không quay thêm
+const pad = n => String(n).padStart(2, "0");
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() :
+  "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+
+const demo = {}; FACS.forEach(f => demo[f.id] = {seq:0, stock:Object.fromEntries(PRIZES.map(p => [p.id, p.qty]))});
+async function rpc(fn, args) {
+  const res = await fetch(CFG.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/rpc/" + fn, {
+    method:"POST", headers:{"Content-Type":"application/json", apikey:CFG.SUPABASE_ANON_KEY, Authorization:"Bearer " + CFG.SUPABASE_ANON_KEY},
+    body:JSON.stringify(args)});
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+async function getState(fac, pin) {
+  if (DEMO) { const d = demo[fac], left = Object.values(d.stock).reduce((a, b) => a + b, 0);
+    return {status:"ok", next_seq:d.seq + 1, left, total:49, phase:"open"}; }
+  return rpc("noel_state", {p_pin:pin, p_facility:fac});
+}
+async function callSpin(name, phone) {
+  if (DEMO) {
+    await new Promise(r => setTimeout(r, 300));
+    const d = demo[desk.fac], pool = PRIZES.filter(p => d.stock[p.id] > 0); if (!pool.length) return {status:"empty"};
+    let hit = Math.random() * pool.reduce((s, p) => s + d.stock[p.id], 0), win = pool[0];
+    for (const p of pool) { hit -= d.stock[p.id]; if (hit < 0) { win = p; break; } }
+    d.stock[win.id]--; d.seq++;
+    return {status:"ok", seq:d.seq, voucher_no:desk.fac + "-" + pad(d.seq), expiry:"30/06/2027",
+      facility:{name:FACS.find(f => f.id === desk.fac).name}, prize:{id:win.id, name:win.name, value:win.value, note:win.note}};
+  }
+  return rpc("noel_spin", {p_pin:desk.pin, p_facility:desk.fac, p_request:pending, p_name:name, p_phone:phone});
+}
+const TEXT = {
+  denied:"PIN không còn đúng. Bấm “Đổi cơ sở” để đăng nhập lại.",
+  not_started:"Chương trình bắt đầu từ 17/12/2026.",
+  ended:"Chương trình đã kết thúc.",
+  empty:"Cơ sở đã trao hết 49 phiếu quà.",
+  net:"Mất kết nối. Bấm quay lại – lượt này không bị tính hai lần."
+};
+const msg = (t, ok) => { $("msg").textContent = t || ""; $("msg").className = "msg" + (ok ? " ok" : ""); };
+
+function paintState(st) {
+  const out = st.left <= 0, closed = st.phase !== "open";
+  $("turnNo").textContent = out ? "–" : pad(st.next_seq);
+  $("leftTxt").textContent = `Còn ${st.left}/${st.total} phiếu quà`;
+  $("go").disabled = $("hub").disabled = out || closed;
+  msg(out ? TEXT.empty : closed ? TEXT[st.phase] : "");
+}
+async function refresh() { try { const st = await getState(desk.fac, desk.pin); if (st.status === "ok") paintState(st); else msg(TEXT.denied); } catch (e) { msg(TEXT.net); } }
+
+/* ---------- Chọn cơ sở ---------- */
+let chosen = null;
+FACS.forEach(f => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "facbtn"; b.dataset.id = f.id;
+  b.innerHTML = "<b></b><span></span>"; b.firstChild.textContent = f.name; b.lastChild.textContent = f.addr;
+  b.onclick = () => { chosen = f.id; document.querySelectorAll(".facbtn").forEach(x => x.classList.toggle("on", x === b));
+    $("pmsg").textContent = ""; if (DEMO) return openDesk(f.id, ""); $("pinrow").classList.add("show"); $("pin").value = ""; $("pin").focus(); };
+  $("facs").appendChild(b);
+});
+async function openDesk(fac, pin, silent) {
+  let st;
+  try { st = await getState(fac, pin); } catch (e) { $("pmsg").textContent = "Mất kết nối, vui lòng thử lại."; return showPick(); }
+  if (st.status !== "ok") { if (!silent) $("pmsg").textContent = "PIN chưa đúng với cơ sở đã chọn."; store.set(null); return showPick(); }
+  desk = {fac, pin}; store.set(desk);
+  $("facName").textContent = FACS.find(f => f.id === fac).name;
+  $("pick").style.display = "none"; $("stage").style.display = "grid"; paintState(st);
+}
+function showPick() { desk = null; $("stage").style.display = "none"; $("pick").style.display = "block"; }
+$("enter").onclick = () => chosen && $("pin").value && openDesk(chosen, $("pin").value.trim());
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") $("enter").click(); });
+$("change").onclick = () => { if (busy) return; store.set(null); $("pinrow").classList.remove("show");
+  document.querySelectorAll(".facbtn").forEach(x => x.classList.remove("on")); showPick(); };
+
+/* ---------- Phiếu kết quả ---------- */
+function showTicket(d) {
+  $("tPrize").textContent = d.prize.name; $("tVal").textContent = d.prize.value;
+  $("tNote").textContent = d.prize.note || ""; $("tNote").style.display = d.prize.note ? "" : "none";
+  $("tNo").textContent = pad(d.seq); $("tCode").textContent = d.voucher_no;
+  $("tFac").textContent = d.facility.name; $("tExp").textContent = "Đến hết " + d.expiry;
+  $("modal").classList.add("show"); $("tClose").focus();
+}
+$("tClose").onclick = () => { $("modal").classList.remove("show"); $("cname").value = $("cphone").value = ""; refresh(); };
+
+async function go() {
+  if (busy || !desk) return;
+  busy = true; $("go").disabled = $("hub").disabled = true; msg("Đang lấy kết quả…", true);
+  try { if (soundOn) audio().resume(); } catch (e) {}
+  pending = pending || uuid();
+  let d;
+  try { d = await callSpin($("cname").value, $("cphone").value); } catch (e) { d = {status:"net"}; }
+  if (d.status === "ok") {
+    pending = null; $("turnNo").textContent = pad(d.seq); msg("Chúc bạn may mắn!", true);
+    $("wheel").scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block:"center"});
+    await spinTo(d.prize.id);
+    chime(); confetti(); msg("");
+    setTimeout(() => { showTicket(d); busy = false; }, 450);
+    return;
+  }
+  if (d.status !== "net") pending = null;
+  msg(TEXT[d.status] || TEXT.net);
+  busy = false; $("go").disabled = $("hub").disabled = d.status !== "net";
+}
+$("go").onclick = go; $("hub").onclick = go;
+if (DEMO) $("demo").style.display = "block";
+const saved = store.get();
+if (saved && saved.fac && !DEMO) openDesk(saved.fac, saved.pin, true);
+
+/* ---------- Tuyết ---------- */
+(function snow() {
+  const cv = $("snow"), cx = cv.getContext("2d"); let W, H, flakes = [];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
+    flakes = Array.from({length: Math.round(innerWidth / 14) + 20}, () => ({x:Math.random() * W, y:Math.random() * H, r:(Math.random() * 2.1 + .6) * d,
+      v:(Math.random() * .5 + .25) * d, s:Math.random() * 6.28, o:Math.random() * .55 + .2})); };
+  size(); addEventListener("resize", size);
+  (function draw() {
+    cx.clearRect(0, 0, W, H);
+    for (const f of flakes) { f.y += f.v; f.s += .012; f.x += Math.sin(f.s) * .35; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      cx.globalAlpha = f.o; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill(); }
+    if (!REDUCED) requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- Pháo giấy ---------- */
+function confetti() {
+  if (REDUCED) return;
+  const cv = $("confetti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#F2C76B", "#FFFFFF", "#059BB3", "#C2313B", "#FFE9B0"];
+  const ps = Array.from({length:150}, () => { const a = Math.random() * Math.PI * 2, v = Math.random() * 11 + 4;
+    return {x:innerWidth / 2, y:innerHeight * .4, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 5, w:Math.random() * 8 + 4, h:Math.random() * 5 + 3,
+      r:Math.random() * 6, vr:(Math.random() - .5) * .4, c:cols[Math.random() * cols.length | 0]}; });
+  const t0 = performance.now();
+  (function draw(now) {
+    const t = (now - t0) / 3200; cx.clearRect(0, 0, cv.width, cv.height); if (t >= 1) return;
+    for (const p of ps) { p.vy += .22; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.globalAlpha = Math.min(1, (1 - t) * 1.6); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); }
+    requestAnimationFrame(draw);
+  })(t0);
+}
+})();
+</script>
+</body>
+</html>
