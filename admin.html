@@ -67,10 +67,10 @@ td.no{font-weight:800;font-size:17px}
     <div class="tabs" id="tabs"></div>
 
     <div class="box" id="login" style="max-width:460px;display:none">
-      <h2 id="ltitle">Mở kết quả</h2>
+      <h2 id="ltitle">Xem kết quả</h2>
       <label for="pin">PIN</label>
-      <input id="pin" type="password" autocomplete="off" placeholder="PIN cơ sở này hoặc PIN quản lý">
-      <p class="note" style="color:#3D5E86;margin:0 0 12px">PIN quản lý mở cả 3 cơ sở cùng lúc. Máy này sẽ ghi nhớ, lần sau mở là vào thẳng; bấm "Đăng xuất" nếu dùng máy chung.</p>
+      <input id="pin" type="password" autocomplete="off" placeholder="Nhập PIN">
+      <p class="note" style="color:#3D5E86;margin:0 0 12px">Nhập 1 lần: PIN đúng với cơ sở nào thì mở cơ sở đó, PIN quản lý mở cả 3. Máy này sẽ ghi nhớ, lần sau mở là vào thẳng; bấm "Đăng xuất" nếu dùng máy chung.</p>
       <button id="in">Xem kết quả</button>
       <p class="note err" id="lmsg"></p>
     </div>
@@ -125,7 +125,7 @@ function paint() {
   if (!ready && creds.length) { $("login").style.display = $("view").style.display = "none"; return; }
   $("login").style.display = f ? "none" : "block"; $("view").style.display = f ? "block" : "none";
   $("out").style.display = creds.length ? "" : "none";
-  if (!f) { $("ltitle").textContent = "Mở kết quả " + FACS[cur].name; $("lmsg").textContent = ""; return; }
+  if (!f) { $("ltitle").textContent = Object.keys(open).length ? "Mở thêm " + FACS[cur].name : "Xem kết quả"; $("lmsg").textContent = ""; return; }
   const left = f.inventory.reduce((s, i) => s + i.remaining, 0), used = f.spins.filter(s => s.redeemed_at).length;
   $("kpi").innerHTML = ""; [[f.name, "Cơ sở"], [f.spins.length, "Lượt đã quay"], [left, "Phiếu quà còn lại"], [used, "Voucher khách đã dùng"]].forEach(([v, l], i) => {
     const d = document.createElement("div"), b = document.createElement("b"); b.textContent = v; if (!i) b.style.fontSize = "19px"; d.append(b, l); $("kpi").append(d); });
@@ -164,10 +164,12 @@ async function unlock() {
   const pin = $("pin").value.trim(), fac = FACS[cur].id; if (!pin) return;
   $("lmsg").textContent = ""; $("in").disabled = true;
   try {
-    let c = {fac:"", pin}, fs = await fetchFor(c);            // thử PIN quản lý trước (mở cả 3)
-    if (!fs.length) { c = {fac, pin}; fs = await fetchFor(c); }
-    if (!fs.length) { $("lmsg").textContent = "PIN không đúng với " + FACS[cur].name + "."; return; }
-    if (!creds.some(x => same(x, c))) creds.push(c);
+    // 1 PIN thử cho cả 3 cơ sở cùng lúc (và PIN quản lý): khớp cơ sở nào thì mở cơ sở đó
+    const tries = [{fac:"", pin}, ...FACS.map(x => ({fac:x.id, pin}))];
+    const ok = (await Promise.all(tries.map(c => fetchFor(c).then(fs => fs.length ? c : null)))).filter(Boolean);
+    if (!ok.length) { $("lmsg").textContent = "PIN không đúng."; return; }
+    const add = ok[0].fac === "" ? [ok[0]] : ok;
+    add.forEach(c => { if (!creds.some(x => same(x, c))) creds.push(c); });
     $("pin").value = ""; $("login").dataset.ask = "";
     await load();
   } catch (e) { $("lmsg").textContent = e.message; }
