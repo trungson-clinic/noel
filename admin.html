@@ -73,6 +73,7 @@ td.no{font-weight:800;font-size:17px}
     </select>
     <label for="pin">PIN</label>
     <input id="pin" type="password" autocomplete="off" placeholder="PIN cơ sở hoặc PIN quản lý">
+    <p class="note" style="color:#3D5E86;margin:0 0 12px">Máy này sẽ ghi nhớ, lần sau mở là vào thẳng. Bấm "Đăng xuất" nếu dùng máy chung.</p>
     <button id="in">Xem kết quả</button>
     <p class="note err" id="lmsg"></p>
   </div>
@@ -98,7 +99,10 @@ td.no{font-weight:800;font-size:17px}
 "use strict";
 const $ = id => document.getElementById(id), CFG = window.NOEL_CONFIG || {};
 let auth = null, data = null, cur = 0, timer = null;
-try { auth = JSON.parse(sessionStorage.getItem("noel_view")); } catch (e) {}
+// Nhớ đăng nhập trên máy này (localStorage) – nhập PIN 1 lần, lần sau vào thẳng
+const VKEY = "noel_view";
+const saveView = v => { try { v ? localStorage.setItem(VKEY, JSON.stringify(v)) : localStorage.removeItem(VKEY); } catch (e) {} };
+try { auth = JSON.parse(localStorage.getItem(VKEY)); } catch (e) {}
 if (!auth) { try { const d = JSON.parse(localStorage.getItem("noel_desk")); if (d && d.fac) auth = {fac:d.fac, pin:d.pin}; } catch (e) {} }
 
 async function rpc(fn, args) {
@@ -139,7 +143,7 @@ async function load() {
   const d = await rpc("noel_report", {p_pin:auth.pin, p_facility:auth.fac || null});
   if (d.status !== "ok") throw new Error("PIN không đúng");
   data = d; if (cur >= d.facilities.length) cur = 0;
-  sessionStorage.setItem("noel_view", JSON.stringify(auth));
+  saveView(auth);
   $("login").style.display = "none"; $("app").style.display = "block"; $("out").style.display = "";
   paint();
 }
@@ -148,10 +152,10 @@ async function enter(fromForm) {
   if (!auth || !auth.pin) return;
   $("lmsg").textContent = "";
   try { await load(); clearInterval(timer); timer = setInterval(() => load().catch(() => {}), 20000); }
-  catch (e) { if (fromForm) $("lmsg").textContent = e.message; sessionStorage.removeItem("noel_view"); auth = null; }
+  catch (e) { if (fromForm) $("lmsg").textContent = e.message; saveView(null); auth = null; }
 }
 $("in").onclick = () => enter(true); $("pin").onkeydown = e => e.key === "Enter" && enter(true);
-$("out").onclick = () => { sessionStorage.removeItem("noel_view"); auth = null; clearInterval(timer); $("app").style.display = "none"; $("login").style.display = "block"; $("out").style.display = "none"; $("pin").value = ""; };
+$("out").onclick = () => { saveView(null); auth = null; clearInterval(timer); $("app").style.display = "none"; $("login").style.display = "block"; $("out").style.display = "none"; $("pin").value = ""; };
 $("reload").onclick = () => load().catch(e => alert(e.message));
 $("csv").onclick = () => {
   if (!data) return;
