@@ -42,11 +42,12 @@ th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#3D5E86}
 td.code{font-weight:800;letter-spacing:.12em}
 .tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700}
 .wait{background:#FFF3D6;color:#7A5400}.won{background:var(--pale);color:#04758A}.done{background:#E3F4E8;color:#0B6B3A}
-#app{display:none}
 select{height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;color:inherit;background:#fff;width:100%;margin-bottom:12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tabs button{background:#fff;color:var(--navy);border:1.5px solid var(--line);height:42px}
 .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs button.lock{color:#7C93AE;border-style:dashed}
+.tabs button.lock.on{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .kpi div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#3D5E86}
 .kpi b{display:block;font-size:28px;color:var(--navy);line-height:1.1}
@@ -62,24 +63,19 @@ td.no{font-weight:800;font-size:17px}
       <button class="ghost" id="out" style="display:none">Đăng xuất</button></div>
   </header>
 
-  <div class="box" id="login" style="max-width:460px">
-    <h2>Xem kết quả</h2>
-    <label for="fac">Cơ sở</label>
-    <select id="fac">
-      <option value="CL">Center Lab</option>
-      <option value="TS156">Trung Sơn Clinic 156</option>
-      <option value="TS181">Trung Sơn Clinic 181</option>
-      <option value="">Quản lý – xem cả 3 cơ sở</option>
-    </select>
-    <label for="pin">PIN</label>
-    <input id="pin" type="password" autocomplete="off" placeholder="PIN cơ sở hoặc PIN quản lý">
-    <p class="note" style="color:#3D5E86;margin:0 0 12px">Máy này sẽ ghi nhớ, lần sau mở là vào thẳng. Bấm "Đăng xuất" nếu dùng máy chung.</p>
-    <button id="in">Xem kết quả</button>
-    <p class="note err" id="lmsg"></p>
-  </div>
-
-  <div id="app">
+  <div id="app" style="display:block">
     <div class="tabs" id="tabs"></div>
+
+    <div class="box" id="login" style="max-width:460px;display:none">
+      <h2 id="ltitle">Mở kết quả</h2>
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" autocomplete="off" placeholder="PIN cơ sở này hoặc PIN quản lý">
+      <p class="note" style="color:#3D5E86;margin:0 0 12px">PIN quản lý mở cả 3 cơ sở cùng lúc. Máy này sẽ ghi nhớ, lần sau mở là vào thẳng; bấm "Đăng xuất" nếu dùng máy chung.</p>
+      <button id="in">Xem kết quả</button>
+      <p class="note err" id="lmsg"></p>
+    </div>
+
+    <div id="view">
     <div class="kpi" id="kpi"></div>
     <div class="box"><h2>Phiếu quà còn lại theo loại</h2><div class="stock" id="stock"></div></div>
     <div class="box">
@@ -90,6 +86,7 @@ td.no{font-weight:800;font-size:17px}
       <div class="tbl"><table><thead><tr><th>Số phiếu</th><th>Mã voucher</th><th>Thời gian</th><th>Phần quà</th><th>Khách hàng</th><th>SĐT</th><th>Voucher</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
       <p class="note" id="empty" style="color:#3D5E86"></p>
     </div>
+    </div>
   </div>
 </div>
 
@@ -98,12 +95,14 @@ td.no{font-weight:800;font-size:17px}
 (() => {
 "use strict";
 const $ = id => document.getElementById(id), CFG = window.NOEL_CONFIG || {};
-let auth = null, data = null, cur = 0, timer = null;
-// Nhớ đăng nhập trên máy này (localStorage) – nhập PIN 1 lần, lần sau vào thẳng
+const FACS = [{id:"CL", name:"Center Lab"}, {id:"TS156", name:"Trung Sơn Clinic 156"}, {id:"TS181", name:"Trung Sơn Clinic 181"}];
+let creds = [], open = {}, data = null, cur = 0, timer = null, ready = false;
+// Nhớ các PIN đã nhập trên máy này (localStorage): mở được cơ sở nào thì cơ sở đó luôn có sẵn, không cần đăng xuất/đăng nhập lại
 const VKEY = "noel_view";
-const saveView = v => { try { v ? localStorage.setItem(VKEY, JSON.stringify(v)) : localStorage.removeItem(VKEY); } catch (e) {} };
-try { auth = JSON.parse(localStorage.getItem(VKEY)); } catch (e) {}
-if (!auth) { try { const d = JSON.parse(localStorage.getItem("noel_desk")); if (d && d.fac) auth = {fac:d.fac, pin:d.pin}; } catch (e) {} }
+const saveCreds = () => { try { creds.length ? localStorage.setItem(VKEY, JSON.stringify(creds)) : localStorage.removeItem(VKEY); } catch (e) {} };
+try { const v = JSON.parse(localStorage.getItem(VKEY)); if (Array.isArray(v)) creds = v; else if (v && v.pin) creds = [v]; } catch (e) {}
+try { const d = JSON.parse(localStorage.getItem("noel_desk")); if (d && d.fac && d.pin && !creds.some(c => c.fac === d.fac && c.pin === d.pin)) creds.push({fac:d.fac, pin:d.pin}); } catch (e) {}
+const same = (x, y) => x.fac === y.fac && x.pin === y.pin;
 
 async function rpc(fn, args) {
   if (!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY)) throw new Error("Chưa cấu hình Supabase trong config.js");
@@ -117,9 +116,16 @@ const td = (text, cls) => { const e = document.createElement("td"); e.textConten
 const pad = n => String(n).padStart(2, "0");
 
 function paint() {
-  const f = data.facilities[cur]; if (!f) return;
-  $("tabs").replaceChildren(...(data.facilities.length > 1 ? data.facilities.map((x, i) => { const b = document.createElement("button");
-    b.textContent = `${x.name} (${x.spins.length}/49)`; b.className = i === cur ? "on" : ""; b.onclick = () => { cur = i; paint(); }; return b; }) : []));
+  if (!open[FACS[cur].id] && Object.keys(open).length) { const i = FACS.findIndex(x => open[x.id]); if (i >= 0 && !$("login").dataset.ask) cur = i; }
+  $("tabs").replaceChildren(...FACS.map((x, i) => { const b = document.createElement("button"), f = open[x.id];
+    b.textContent = f ? `${x.name} (${f.spins.length}/49)` : `${x.name} · nhập PIN`;
+    b.className = (i === cur ? "on" : "") + (f ? "" : " lock");
+    b.onclick = () => { cur = i; $("login").dataset.ask = f ? "" : "1"; paint(); }; return b; }));
+  const f = open[FACS[cur].id];
+  if (!ready && creds.length) { $("login").style.display = $("view").style.display = "none"; return; }
+  $("login").style.display = f ? "none" : "block"; $("view").style.display = f ? "block" : "none";
+  $("out").style.display = creds.length ? "" : "none";
+  if (!f) { $("ltitle").textContent = "Mở kết quả " + FACS[cur].name; $("lmsg").textContent = ""; return; }
   const left = f.inventory.reduce((s, i) => s + i.remaining, 0), used = f.spins.filter(s => s.redeemed_at).length;
   $("kpi").innerHTML = ""; [[f.name, "Cơ sở"], [f.spins.length, "Lượt đã quay"], [left, "Phiếu quà còn lại"], [used, "Voucher khách đã dùng"]].forEach(([v, l], i) => {
     const d = document.createElement("div"), b = document.createElement("b"); b.textContent = v; if (!i) b.style.fontSize = "19px"; d.append(b, l); $("kpi").append(d); });
@@ -133,38 +139,51 @@ function paint() {
     const c = document.createElement("td"); c.append(st);
     const act = document.createElement("td"), b = document.createElement("button"); b.className = "ghost";
     b.textContent = s.redeemed_at ? "Bỏ đánh dấu" : "Đánh dấu đã dùng";
-    b.onclick = async () => { try { await rpc("noel_redeem", {p_pin:auth.pin, p_facility:f.id, p_seq:s.seq, p_done:!s.redeemed_at}); await load(); } catch (e) { alert(e.message); } };
+    b.onclick = async () => { try { await rpc("noel_redeem", {p_pin:f._pin, p_facility:f.id, p_seq:s.seq, p_done:!s.redeemed_at}); await load(); } catch (e) { alert(e.message); } };
     act.append(b);
     tr.append(td(pad(s.seq), "no"), td(s.voucher_no, "code"), td(fmt(s.created_at)), td(s.prize), td(s.customer_name || "—"), td(s.phone || "—"), c, act);
     return tr;
   }));
 }
+// Hỏi máy chủ bằng 1 PIN; trả về danh sách cơ sở PIN đó mở được (rỗng nếu sai PIN)
+async function fetchFor(c) {
+  try { const d = await rpc("noel_report", {p_pin:c.pin, p_facility:c.fac || null}); return d && d.status === "ok" ? d.facilities : []; }
+  catch (e) { if (/^Lỗi máy chủ 4/.test(e.message)) return []; throw e; }
+}
 async function load() {
-  const d = await rpc("noel_report", {p_pin:auth.pin, p_facility:auth.fac || null});
-  if (d.status !== "ok") throw new Error("PIN không đúng");
-  data = d; if (cur >= d.facilities.length) cur = 0;
-  saveView(auth);
-  $("login").style.display = "none"; $("app").style.display = "block"; $("out").style.display = "";
-  paint();
+  const res = await Promise.all(creds.map(c => fetchFor(c).then(fs => ({c, fs}), () => ({c, fs:null}))));
+  const next = {};
+  res.forEach(({c, fs}) => (fs || []).forEach(f => { if (!next[f.id] || !c.fac) next[f.id] = Object.assign(f, {_pin:c.pin}); }));
+  creds = res.filter(r => r.fs === null || r.fs.length).map(r => r.c);   // bỏ PIN đã bị đổi; giữ nếu chỉ là lỗi mạng
+  saveCreds();
+  open = next;
+  data = {facilities: FACS.map(x => open[x.id]).filter(Boolean)};
+  ready = true; paint();
 }
-async function enter(fromForm) {
-  if (fromForm) auth = {fac:$("fac").value, pin:$("pin").value.trim()};
-  if (!auth || !auth.pin) return;
-  $("lmsg").textContent = "";
-  try { await load(); clearInterval(timer); timer = setInterval(() => load().catch(() => {}), 20000); }
-  catch (e) { if (fromForm) $("lmsg").textContent = e.message; saveView(null); auth = null; }
+async function unlock() {
+  const pin = $("pin").value.trim(), fac = FACS[cur].id; if (!pin) return;
+  $("lmsg").textContent = ""; $("in").disabled = true;
+  try {
+    let c = {fac:"", pin}, fs = await fetchFor(c);            // thử PIN quản lý trước (mở cả 3)
+    if (!fs.length) { c = {fac, pin}; fs = await fetchFor(c); }
+    if (!fs.length) { $("lmsg").textContent = "PIN không đúng với " + FACS[cur].name + "."; return; }
+    if (!creds.some(x => same(x, c))) creds.push(c);
+    $("pin").value = ""; $("login").dataset.ask = "";
+    await load();
+  } catch (e) { $("lmsg").textContent = e.message; }
+  finally { $("in").disabled = false; }
 }
-$("in").onclick = () => enter(true); $("pin").onkeydown = e => e.key === "Enter" && enter(true);
-$("out").onclick = () => { saveView(null); auth = null; clearInterval(timer); $("app").style.display = "none"; $("login").style.display = "block"; $("out").style.display = "none"; $("pin").value = ""; };
+$("in").onclick = unlock; $("pin").onkeydown = e => e.key === "Enter" && unlock();
+$("out").onclick = () => { creds = []; open = {}; data = null; saveCreds(); try { localStorage.removeItem("noel_view"); } catch (e) {} cur = 0; paint(); };
 $("reload").onclick = () => load().catch(e => alert(e.message));
 $("csv").onclick = () => {
-  if (!data) return;
+  if (!data || !data.facilities.length) return;
   const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
   const rows = [["Cơ sở", "Số phiếu", "Mã voucher", "Thời gian quay", "Phần quà", "Giá trị", "Khách hàng", "SĐT", "Đã dùng voucher lúc"]];
   data.facilities.forEach(f => [...f.spins].reverse().forEach(s => rows.push([f.name, pad(s.seq), s.voucher_no, fmt(s.created_at), s.prize, s.value, s.customer_name, s.phone ? "'" + s.phone : "", fmt(s.redeemed_at)])));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv"}));
-  a.download = "ket-qua-vong-quay-" + (data.facilities.length > 1 ? "3-co-so" : data.facilities[0].id) + ".csv"; a.click();
+  a.download = "ket-qua-vong-quay-" + (data.facilities.length === 3 ? "3-co-so" : data.facilities.map(f => f.id).join("-")) + ".csv"; a.click();
 };
 /* ---------- Báo cáo tổng kết Excel ---------- */
 // Giá trị quy đổi mỗi phiếu (đ). Gói tầm soát ung thư tính theo mức thấp nhất; phiếu khám miễn phí chưa có giá trị quy đổi.
@@ -237,11 +256,13 @@ async function exportXlsx() {
   wb.eachSheet(sh => { sh.pageSetup = {paperSize:9, orientation:"landscape", fitToPage:true, fitToWidth:1, fitToHeight:0, margins:{left:.4, right:.4, top:.5, bottom:.5, header:.2, footer:.2}}; });
   const buf = await wb.xlsx.writeBuffer(), a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
-  a.download = "Bao cao vong quay Giang sinh " + (F.length > 1 ? "3 co so" : F[0].id) + ".xlsx"; a.click();
+  a.download = "Bao cao vong quay Giang sinh " + (F.length === 3 ? "3 co so" : F.map(f => f.id).join(" ")) + ".xlsx"; a.click();
 }
-$("xlsx").onclick = async e => { if (!data) return; const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = "Đang tạo file…";
+$("xlsx").onclick = async e => { if (!data || !data.facilities.length) return; const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = "Đang tạo file…";
   try { await exportXlsx(); } catch (err) { alert(err.message); } b.disabled = false; b.textContent = t; };
-if (auth) enter(false);
+paint();
+if (creds.length) load().catch(() => { ready = true; paint(); });
+timer = setInterval(() => { if (creds.length) load().catch(() => {}); }, 20000);
 })();
 </script>
 </body>
