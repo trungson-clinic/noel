@@ -103,6 +103,7 @@ const saveCreds = () => { try { creds.length ? localStorage.setItem(VKEY, JSON.s
 try { const v = JSON.parse(localStorage.getItem(VKEY)); if (Array.isArray(v)) creds = v; else if (v && v.pin) creds = [v]; } catch (e) {}
 try { const d = JSON.parse(localStorage.getItem("noel_desk")); if (d && d.fac && d.pin && !creds.some(c => c.fac === d.fac && c.pin === d.pin)) creds.push({fac:d.fac, pin:d.pin}); } catch (e) {}
 const same = (x, y) => x.fac === y.fac && x.pin === y.pin;
+try { localStorage.removeItem(VKEY); } catch (e) {}   // PIN quản lý đã bỏ
 
 async function rpc(fn, args) {
   if (!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY)) throw new Error("Chưa cấu hình Supabase trong config.js");
@@ -118,13 +119,13 @@ const pad = n => String(n).padStart(2, "0");
 function paint() {
   if (!open[FACS[cur].id] && Object.keys(open).length) { const i = FACS.findIndex(x => open[x.id]); if (i >= 0 && !$("login").dataset.ask) cur = i; }
   $("tabs").replaceChildren(...FACS.map((x, i) => { const b = document.createElement("button"), f = open[x.id];
-    b.textContent = f ? `${x.name} (${f.spins.length}/49)` : `${x.name} · nhập PIN`;
+    b.textContent = f ? `${x.name} (${f.spins.length}/49)` : `${x.name} · đang tải`;
     b.className = (i === cur ? "on" : "") + (f ? "" : " lock");
     b.onclick = () => { cur = i; $("login").dataset.ask = f ? "" : "1"; paint(); }; return b; }));
   const f = open[FACS[cur].id];
-  if (!ready && creds.length) { $("login").style.display = $("view").style.display = "none"; return; }
+  if (!ready) { $("login").style.display = $("view").style.display = "none"; return; }
   $("login").style.display = f ? "none" : "block"; $("view").style.display = f ? "block" : "none";
-  $("out").style.display = creds.length ? "" : "none";
+  $("out").style.display = "none";
   if (!f) { $("ltitle").textContent = "Mở kết quả " + FACS[cur].name; $("lmsg").textContent = ""; return; }
   const left = f.inventory.reduce((s, i) => s + i.remaining, 0), used = f.spins.filter(s => s.redeemed_at).length;
   $("kpi").innerHTML = ""; [[f.name, "Cơ sở"], [f.spins.length, "Lượt đã quay"], [left, "Phiếu quà còn lại"], [used, "Voucher khách đã dùng"]].forEach(([v, l], i) => {
@@ -139,7 +140,7 @@ function paint() {
     const c = document.createElement("td"); c.append(st);
     const act = document.createElement("td"), b = document.createElement("button"); b.className = "ghost";
     b.textContent = s.redeemed_at ? "Bỏ đánh dấu" : "Đánh dấu đã dùng";
-    b.onclick = async () => { try { await rpc("noel_redeem", {p_pin:f._pin, p_facility:f.id, p_seq:s.seq, p_done:!s.redeemed_at}); await load(); } catch (e) { alert(e.message); } };
+    b.onclick = async () => { try { await rpc("noel_redeem_open", {p_facility:f.id, p_seq:s.seq, p_done:!s.redeemed_at}); await load(); } catch (e) { alert(e.message); } };
     act.append(b);
     tr.append(td(pad(s.seq), "no"), td(s.voucher_no, "code"), td(fmt(s.created_at)), td(s.prize), td(s.customer_name || "—"), td(s.phone || "—"), c, act);
     return tr;
@@ -150,12 +151,9 @@ async function fetchFor(c) {
   try { const d = await rpc("noel_report", {p_pin:c.pin, p_facility:c.fac || null}); return d && d.status === "ok" ? d.facilities : []; }
   catch (e) { if (/^Lỗi máy chủ 4/.test(e.message)) return []; throw e; }
 }
-async function load() {
-  const res = await Promise.all(creds.map(c => fetchFor(c).then(fs => ({c, fs}), () => ({c, fs:null}))));
-  const next = {};
-  res.forEach(({c, fs}) => (fs || []).forEach(f => { if (!next[f.id] || !c.fac) next[f.id] = Object.assign(f, {_pin:c.pin}); }));
-  creds = res.filter(r => r.fs === null || r.fs.length).map(r => r.c);   // bỏ PIN đã bị đổi; giữ nếu chỉ là lỗi mạng
-  saveCreds();
+async function load() {                                   // trang quản lý mở công khai, không cần PIN
+  const d = await rpc("noel_report_all", {});
+  const next = {}; (d.facilities || []).forEach(f => next[f.id] = f);
   open = next;
   data = {facilities: FACS.map(x => open[x.id]).filter(Boolean)};
   ready = true; paint();
@@ -261,8 +259,8 @@ async function exportXlsx() {
 $("xlsx").onclick = async e => { if (!data || !data.facilities.length) return; const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = "Đang tạo file…";
   try { await exportXlsx(); } catch (err) { alert(err.message); } b.disabled = false; b.textContent = t; };
 paint();
-if (creds.length) load().catch(() => { ready = true; paint(); });
-timer = setInterval(() => { if (creds.length) load().catch(() => {}); }, 20000);
+load().catch(e => { ready = true; paint(); alert(e.message); });
+timer = setInterval(() => load().catch(() => {}), 20000);
 })();
 </script>
 </body>
